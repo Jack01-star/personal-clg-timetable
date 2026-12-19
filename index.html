@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JIET | Personal Academic Timetable — SEC-6G (AI & ML)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Early Portrait Fallback Handler (Defined before body parses so onerror never throws ReferenceError) -->
+  <script>
+    const FALLBACK_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0F294A"/>
+            <stop offset="100%" stop-color="#2B547E"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="240" fill="url(#bg)"/>
+        <circle cx="120" cy="88" r="42" fill="#E2E8F0"/>
+        <path d="M46 216c0-42 33-70 74-70s74 28 74 70" fill="#CBD5E1"/>
+        <rect x="64" y="182" width="112" height="28" rx="14" fill="#081220" fill-opacity="0.75"/>
+        <text x="120" y="200" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#FBBF24" text-anchor="middle">JIET • SEC-6G</text>
+      </svg>
+    `);
+
+    window.handlePhotoLoadError = function(imgEl) {
+      if (!imgEl) return;
+      imgEl.onerror = null;
+      imgEl.src = FALLBACK_AVATAR_SVG;
+    };
+  </script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef4fb',
+              100: '#d7e5f6',
+              200: '#b3cceb',
+              400: '#4b7db5',
+              500: '#2b547e',
+              600: '#183b65',
+              700: '#0f294a',
+              800: '#0b1e36',
+              900: '#081220',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Formal Executive Glassmorphism & Architectural Geometric Background */
+    body {
+      background-color: #eaf0f7;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(24, 59, 101, 0.16) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(43, 84, 126, 0.15) 0px, transparent 52%),
+        radial-gradient(at 85% 95%, rgba(180, 83, 9, 0.10) 0px, transparent 50%),
+        radial-gradient(at 15% 100%, rgba(4, 120, 87, 0.08) 0px, transparent 50%),
+        linear-gradient(to right, rgba(24, 59, 101, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 59, 101, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-attachment: fixed;
+    }
+    html.dark body {
+      background-color: #060e1a;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(43, 84, 126, 0.34) 0px, transparent 52%),
+        radial-gradient(at 100% 10%, rgba(24, 59, 101, 0.36) 0px, transparent 54%),
+        radial-gradient(at 80% 90%, rgba(217, 119, 6, 0.12) 0px, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-attachment: fixed;
+    }
+
+    /* Decorative Floating Ambient Mesh Layer */
+    .bg-ornament-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Elevated Multi-Layered Frosted Glass Surfaces */
+    .glass-hero {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.62) 100%);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 24px 54px -16px rgba(15, 41, 74, 0.14),
+        0 4px 16px -4px rgba(15, 41, 74, 0.06),
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95);
+    }
+    html.dark .glass-hero {
+      background: linear-gradient(135deg, rgba(18, 36, 62, 0.78) 0%, rgba(10, 22, 40, 0.66) 100%);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 26px 60px -16px rgba(2, 6, 23, 0.82),
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      box-shadow:
+        0 12px 34px -12px rgba(15, 41, 74, 0.10),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    }
+    html.dark .glass-panel {
+      background: rgba(15, 30, 51, 0.68);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 14px 36px -12px rgba(2, 6, 23, 0.68),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-subcard {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+    }
+    html.dark .glass-subcard {
+      background: rgba(8, 18, 32, 0.52);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 4px 24px -6px rgba(15, 41, 74, 0.06);
+    }
+    html.dark .glass-header {
+      background: rgba(8, 18, 32, 0.78);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 4px 24px -6px rgba(2, 6, 23, 0.5);
+    }
+
+    /* Custom subtle scrollbars & transitions */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(24, 59, 101, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(24, 59, 101, 0.6);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.4); opacity: 0; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    .live-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #10b981;
+      animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    @keyframes ringBell {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(16deg); }
+      40% { transform: rotate(-14deg); }
+      60% { transform: rotate(10deg); }
+      80% { transform: rotate(-8deg); }
+    }
+    .bell-ringing {
+      animation: ringBell 0.65s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="text-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-brand-600 selection:text-white overflow-x-hidden">
+
+  <!-- Decorative Architectural Background Orbs & Geometric Rings (Mobile + Web) -->
+  <div class="bg-ornament-canvas" aria-hidden="true">
+    <div class="absolute -top-24 -left-24 w-72 sm:w-[32rem] h-72 sm:h-[32rem] rounded-full bg-brand-500/15 dark:bg-brand-400/20 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-28 w-80 sm:w-[30rem] h-80 sm:h-[30rem] rounded-full bg-amber-500/12 dark:bg-amber-400/12 blur-3xl"></div>
+    <div class="absolute -bottom-32 left-1/4 w-72 sm:w-[28rem] h-72 sm:h-[28rem] rounded-full bg-emerald-500/12 dark:bg-emerald-500/12 blur-3xl"></div>
+
+    <!-- Custom AI Neural Network & Synaptic Constellation SVG Backdrop -->
+    <svg class="absolute inset-0 w-full h-full text-brand-700/[0.08] dark:text-sky-300/[0.08]" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <linearGradient id="aiSynapseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.95" />
+          <stop offset="50%" stop-color="#2b547e" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#d97706" stop-opacity="0.4" />
+        </linearGradient>
+        <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Synaptic Neural Mesh Connections -->
+      <g stroke="url(#aiSynapseGrad)" stroke-width="1.35">
+        <path d="M120 180 L340 110 L580 220 L860 120 L1140 210 L1340 130" />
+        <path d="M80 420 L290 320 L540 440 L820 310 L1090 420 L1360 340" />
+        <path d="M150 690 L390 590 L660 710 L940 580 L1240 680" />
+        <!-- Cross-layer Neural Connections -->
+        <line x1="120" y1="180" x2="290" y2="320" />
+        <line x1="340" y1="110" x2="290" y2="320" />
+        <line x1="340" y1="110" x2="540" y2="440" />
+        <line x1="580" y1="220" x2="540" y2="440" />
+        <line x1="580" y1="220" x2="820" y2="310" />
+        <line x1="860" y1="120" x2="820" y2="310" />
+        <line x1="860" y1="120" x2="1090" y2="420" />
+        <line x1="1140" y1="210" x2="1090" y2="420" />
+        <line x1="290" y1="320" x2="390" y2="590" />
+        <line x1="540" y1="440" x2="390" y2="590" />
+        <line x1="540" y1="440" x2="660" y2="710" />
+        <line x1="820" y1="310" x2="660" y2="710" />
+        <line x1="820" y1="310" x2="940" y2="580" />
+        <line x1="1090" y1="420" x2="940" y2="580" />
+        <line x1="1090" y1="420" x2="1240" y2="680" />
+      </g>
+
+      <!-- AI Tensor & Circuit Core Ring (Top Right) -->
+      <g transform="translate(1160, 190)">
+        <circle cx="0" cy="0" r="135" stroke="currentColor" stroke-width="1.2" stroke-dasharray="8 6" />
+        <circle cx="0" cy="0" r="95" stroke="currentColor" stroke-width="1" />
+        <polygon points="0,-68 59,-34 59,34 0,68 -59,34 -59,-34" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="0" cy="0" r="18" fill="url(#nodeGlow)" />
+      </g>
+
+      <!-- Neural Nodes -->
+      <g fill="currentColor">
+        <circle cx="120" cy="180" r="4.5" />
+        <circle cx="340" cy="110" r="5.5" />
+        <circle cx="580" cy="220" r="4.5" />
+        <circle cx="860" cy="120" r="6" />
+        <circle cx="1140" cy="210" r="5" />
+        <circle cx="1340" cy="130" r="4" />
+        <circle cx="290" cy="320" r="5.5" />
+        <circle cx="540" cy="440" r="6" />
+        <circle cx="820" cy="310" r="5.5" />
+        <circle cx="1090" cy="420" r="5" />
+        <circle cx="390" cy="590" r="5" />
+        <circle cx="660" cy="710" r="5.5" />
+        <circle cx="940" cy="580" r="5" />
+        <circle cx="1240" cy="680" r="4.5" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Storage Warning Banner (Shown only if LocalStorage is blocked/restricted) -->
+  <div id="storage-banner" class="relative z-30 hidden bg-amber-600/15 backdrop-blur-md border-b border-amber-600/30 text-amber-900 dark:text-amber-200 px-4 py-2 text-xs font-bold text-center">
+    <span class="inline-flex items-center gap-1.5">
+      <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+      Browser storage is restricted. Your group, photo, name, and attendance choices will apply for this session only.
+    </span>
+  </div>
+
+  <!-- Sticky Top Command Header -->
+  <header class="sticky top-0 z-30 glass-header">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Institution & Course Brand -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-700 to-brand-500 text-white flex items-center justify-center font-black text-xs sm:text-sm tracking-wider shadow-md border border-white/20 shrink-0">
+          JIET
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="font-black text-xs sm:text-base tracking-tight text-brand-700 dark:text-white truncate">ACADEMIC COMMAND</span>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wide bg-brand-600/10 text-brand-700 dark:bg-brand-400/15 dark:text-brand-200 border border-brand-600/20 dark:border-brand-400/25">
+              SEC-6G • VI SEM
+            </span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] font-semibold text-slate-600 dark:text-slate-400 truncate">B.Tech CSE (AI & ML) • Session 2026–27</p>
+        </div>
+      </div>
+
+      <!-- Global Quick Controls: Alarm Buzzer + Group Switcher + Theme + Reset -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Next Class Alarm / Buzzer Toggle -->
+        <button type="button" id="btn-alarm-toggle" onclick="toggleAlarmSound()" title="Toggle Next Class Alarm & Buzzer"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl glass-subcard hover:bg-white/90 dark:hover:bg-slate-800/90 text-brand-700 dark:text-slate-200 text-xs font-extrabold transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500"
+          aria-label="Toggle Class Alarm Buzzer">
+          <i id="alarm-bell-icon" data-lucide="bell-ring" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+          <span id="alarm-status-label" class="hidden sm:inline">Alarm On</span>
+        </button>
+
+        <!-- Segmented Lab Group Switcher -->
+        <div class="inline-flex items-center p-1 rounded-xl glass-subcard" role="group" aria-label="Laboratory Group Selector">
+          <button type="button" id="btn-group-6G1" onclick="setLabGroup('6G1')"
+            class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs font-extrabold tracking-wide transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500">
+            6G1
+          </button>
+          <button type="button" id="btn-group-6G2" onclick="setLabGroup('6G2')"
+            class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs font-extrabold tracking-wide transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500">
+            6G2
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button type="button" id="btn-theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Theme"
+          class="p-2 sm:p-2.5 rounded-xl glass-subcard hover:bg-white/90 dark:hover:bg-slate-800/90 text-brand-700 dark:text-slate-200 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500"
+          aria-label="Toggle color theme">
+          <i id="icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i id="icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden text-brand-700"></i>
+        </button>
+
+        <!-- Reset Preferences Trigger -->
+        <button type="button" onclick="openResetModal()" title="Reset Local Preferences"
+          class="p-2 sm:p-2.5 rounded-xl glass-subcard hover:bg-rose-500/10 text-slate-600 hover:text-rose-700 dark:text-slate-400 dark:hover:text-rose-400 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-500"
+          aria-label="Reset preferences">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Single-Page Container -->
+  <main class="relative z-10 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 sm:space-y-10">
+
+    <!-- 1. EXPANSIVE GLASSY HERO SECTION (Oversized Portrait, Yuvraj Singh Display Name & Live Class Engine) -->
+    <section aria-label="Student Profile and Live Class Tracker" class="space-y-6">
+
+      <!-- Top Hero Showcase Banner: Prominent Photo + Bold Name + Executive Glass Framing -->
+      <div class="glass-hero rounded-[1.75rem] sm:rounded-[2rem] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <!-- Soft Ambient Light Orbs for Depth -->
+        <div class="absolute -top-28 -right-24 w-80 h-80 rounded-full bg-brand-500/15 dark:bg-brand-400/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-28 -left-24 w-72 h-72 rounded-full bg-amber-500/10 dark:bg-amber-400/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7 lg:gap-10">
+
+          <!-- Left & Center: Oversized Portrait + Prominent Name & Academic Identity -->
+          <div class="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-6 sm:gap-8 lg:gap-10 flex-1 min-w-0">
+
+            <!-- Oversized Frosted Glass Portrait Frame -->
+            <div class="relative group shrink-0">
+              <div class="p-2 rounded-[1.75rem] glass-subcard shadow-xl">
+                <div onclick="openPhotoModal()" title="Click to view full portrait"
+                  class="w-36 h-36 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-2xl overflow-hidden bg-brand-800 cursor-pointer relative shadow-inner">
+                  <img id="student-photo" src="download.jpeg" alt="Yuvraj Singh Portrait"
+                    onerror="handlePhotoLoadError(this)"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+                  <!-- Subtle Glass Hover Hint -->
+                  <div class="absolute inset-0 bg-brand-900/45 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-extrabold tracking-wider gap-1.5 backdrop-blur-[2px]">
+                    <i data-lucide="maximize-2" class="w-5 h-5 text-amber-300"></i>
+                    <span>VIEW PORTRAIT</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sleek One-Click "Change Photo" Pill Button on Frame -->
+              <button type="button" onclick="triggerPhotoUpload()" title="Upload or replace your portrait photo"
+                class="absolute -bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-extrabold tracking-wide bg-white/95 dark:bg-slate-900/95 text-brand-700 dark:text-white shadow-lg border border-brand-600/20 dark:border-white/15 hover:scale-105 transition-transform cursor-pointer whitespace-nowrap">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-brand-600 dark:text-amber-400"></i>
+                <span>Change Photo</span>
+              </button>
+              <input type="file" id="photo-file-input" accept="image/*" class="hidden" onchange="handlePhotoFileSelect(event)" />
+
+              <!-- Active Group Corner Pill -->
+              <span id="hero-group-pill" class="absolute -top-2.5 -right-2.5 px-3 py-1 rounded-xl text-xs font-black tracking-wider bg-gradient-to-r from-brand-700 to-brand-500 text-white shadow-lg border-2 border-white dark:border-slate-900">
+                6G1
+              </span>
+            </div>
+
+            <!-- Prominent Display Name & Clean Institutional Metadata -->
+            <div class="min-w-0 flex-1 space-y-3.5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-subcard">
+                <span class="w-2 h-2 rounded-full bg-amber-600 dark:bg-amber-400"></span>
+                <p id="greeting-text" class="text-xs font-extrabold uppercase tracking-widest text-brand-700 dark:text-amber-300">
+                  Good afternoon
+                </p>
+              </div>
+
+              <!-- Large, High-Contrast Editable Display Name -->
+              <div id="name-display-row" class="flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3 group">
+                <h1 id="student-name-display" class="text-3xl sm:text-5xl lg:text-[3.25rem] font-black text-brand-700 dark:text-white tracking-tight leading-[1.08] break-words">
+                  Yuvraj Singh
+                </h1>
+                <button type="button" onclick="startEditingName()" title="Edit your name"
+                  class="p-2 rounded-xl glass-subcard text-slate-600 hover:text-brand-700 dark:text-slate-300 dark:hover:text-white transition-all cursor-pointer shrink-0 hover:scale-105"
+                  aria-label="Edit student name">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Inline Name Edit Input (Hidden by default) -->
+              <form id="name-edit-form" onsubmit="saveStudentName(event)" class="hidden flex flex-wrap items-center justify-center sm:justify-start gap-2 max-w-md">
+                <input type="text" id="student-name-input" maxlength="36" placeholder="Enter your full name"
+                  class="flex-1 min-w-[200px] px-4 py-2 text-base font-bold rounded-xl bg-white/95 dark:bg-slate-800 border-2 border-brand-600 text-slate-900 dark:text-white focus:outline-none" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-extrabold hover:bg-brand-600 cursor-pointer shadow-sm">
+                  Save
+                </button>
+                <button type="button" onclick="cancelEditingName()" class="px-3.5 py-2 rounded-xl glass-subcard text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer">
+                  Cancel
+                </button>
+              </form>
+
+              <!-- Clean Metadata Pills -->
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-0.5">
+                <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold glass-subcard text-brand-700 dark:text-white">
+                  JIET Jodhpur
+                </span>
+                <span class="px-3 py-1.5 rounded-xl text-xs font-bold glass-subcard text-slate-700 dark:text-slate-200">
+                  B.Tech CSE (AI & ML)
+                </span>
+                <span class="px-3 py-1.5 rounded-xl text-xs font-bold glass-subcard text-slate-700 dark:text-slate-200">
+                  VI Semester • SEC-6G
+                </span>
+              </div>
+
+              <!-- Live Date & Clock Row -->
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-1">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold glass-subcard text-slate-800 dark:text-slate-200">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400"></i>
+                  <span id="hero-date-label">Friday, 11 Dec 2026</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono font-extrabold glass-subcard text-brand-700 dark:text-amber-300">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+                  <span id="hero-clock-label">14:49:00</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side: Clean Frosted Daily Attendance / Progress & Buzzer Test Card -->
+          <div class="w-full lg:w-80 shrink-0 glass-subcard rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Today's Check-In</span>
+              <span id="attendance-summary-text" class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-black bg-brand-700/10 dark:bg-amber-400/15 text-brand-700 dark:text-amber-300">
+                0 / 0
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <div class="w-full h-3 rounded-full bg-slate-200/80 dark:bg-slate-800/90 overflow-hidden p-0.5">
+                <div id="attendance-progress-bar" class="h-full bg-gradient-to-r from-brand-700 via-brand-500 to-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p class="text-[11px] font-medium text-slate-600 dark:text-slate-400 leading-relaxed">
+                Check off classes below to track which lectures & labs you attend today.
+              </p>
+            </div>
+
+            <!-- Quick Buzzer Test & End-of-Day Summary Controls -->
+            <div class="pt-2 border-t border-brand-600/10 dark:border-white/10 flex items-center gap-2">
+              <button type="button" onclick="triggerClassBuzzer('Test Alert — Next Class Ready!', true)"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-extrabold bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                <span>Test Buzzer</span>
+              </button>
+              <button type="button" onclick="openEndOfDayModal(true)"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-extrabold bg-brand-600/15 hover:bg-brand-600/25 text-brand-700 dark:text-brand-200 border border-brand-600/25 transition-colors cursor-pointer">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                <span>Day Summary</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Now & Up Next Tracker + Time Simulator Card -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+        <div>
+          <!-- Top Bar: Live Status Pill + Simulator Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="live-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/35">
+              <span class="relative w-2.5 h-2.5 rounded-full bg-emerald-500 live-dot"></span>
+              <span id="live-status-text">HAPPENING NOW</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-sim-toggle" onclick="toggleSimulatorPanel()"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold glass-subcard hover:bg-white/90 dark:hover:bg-slate-800/90 text-brand-700 dark:text-slate-200 transition-colors cursor-pointer">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-brand-600 dark:text-amber-400"></i>
+                <span id="simulator-toggle-label">Simulate Day/Time</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Time-Travel Simulator Panel -->
+          <div id="simulator-panel" class="hidden mt-4 p-4 rounded-2xl glass-subcard border border-brand-600/20 dark:border-amber-400/25 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black uppercase tracking-wider text-brand-700 dark:text-amber-300 flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                Schedule Time-Travel Simulator
+              </span>
+              <button type="button" onclick="resetToRealClock()" class="text-[11px] font-extrabold text-rose-700 dark:text-rose-400 hover:underline cursor-pointer">
+                Exit Simulation
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div class="sm:col-span-4">
+                <label for="sim-day-select" class="sr-only">Simulated Day</label>
+                <select id="sim-day-select" onchange="updateSimulation()"
+                  class="w-full px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/90 dark:bg-slate-800 border border-brand-600/20 text-brand-700 dark:text-white focus:outline-none">
+                  <option value="MON">Monday</option>
+                  <option value="TUE">Tuesday</option>
+                  <option value="WED">Wednesday</option>
+                  <option value="THU">Thursday</option>
+                  <option value="FRI">Friday</option>
+                  <option value="SAT">Saturday (Weekend)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-5">
+                <div class="flex justify-between text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                  <span>Time Scrubber</span>
+                  <span id="sim-time-readout" class="font-mono font-black text-brand-700 dark:text-amber-300">10:15</span>
+                </div>
+                <input type="range" id="sim-time-slider" min="450" max="930" step="5" value="615" oninput="updateSimulation()"
+                  class="w-full accent-brand-600 cursor-pointer" />
+              </div>
+              <div class="sm:col-span-3 flex gap-1.5 justify-end">
+                <button type="button" onclick="quickSimPreset('TUE', 815)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-brand-600/15 text-brand-700 dark:text-brand-200 hover:bg-brand-600/25 cursor-pointer" title="Tuesday 13:35 Lab">
+                  Tue Lab
+                </button>
+                <button type="button" onclick="quickSimPreset('THU', 750)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-amber-600/15 text-amber-800 dark:text-amber-300 hover:bg-amber-600/25 cursor-pointer" title="Thursday 12:30 Advance Coding">
+                  Thu Code
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Active / Next Class Hero Display -->
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-8 space-y-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="hero-slot-type-badge" class="px-2.5 py-0.5 rounded-lg text-[11px] font-black uppercase tracking-wider bg-indigo-500/15 text-indigo-800 dark:text-indigo-300">
+                  LAB SESSION
+                </span>
+                <span id="hero-slot-room-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold glass-subcard text-slate-800 dark:text-slate-200">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-amber-600 dark:text-amber-400"></i>
+                  <span id="hero-slot-room">Lab 9</span>
+                </span>
+                <!-- Next Class Alarm Lead-Time Badge -->
+                <span id="hero-alarm-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25">
+                  <i data-lucide="bell" class="w-3 h-3"></i>
+                  <span id="hero-alarm-text">5m Pre-Class Alert Armed</span>
+                </span>
+              </div>
+
+              <h2 id="hero-class-title" class="text-2xl sm:text-3xl font-black text-brand-700 dark:text-white tracking-tight leading-tight">
+                NLPCV Lab
+              </h2>
+
+              <p id="hero-class-subtitle" class="text-sm font-bold text-slate-700 dark:text-slate-300">
+                NLP & Computer Vision Laboratory
+              </p>
+
+              <div class="pt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
+                <span class="inline-flex items-center gap-1.5 font-mono font-extrabold text-brand-700 dark:text-amber-300">
+                  <i data-lucide="clock-3" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400"></i>
+                  <span id="hero-class-time">13:20 – 15:00</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-bold">
+                  <i data-lucide="user-check" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400"></i>
+                  <span id="hero-class-faculty">Dr. Ashish Sharma (AS)</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Glassmorphic Countdown Box -->
+            <div class="sm:col-span-4 glass-subcard rounded-2xl p-4 text-center flex flex-col justify-center shadow-inner">
+              <span id="hero-countdown-label" class="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                ENDS IN
+              </span>
+              <div id="hero-countdown-value" class="mt-1 text-2xl sm:text-3xl font-mono font-black text-brand-700 dark:text-white">
+                30 min
+              </div>
+              <div id="hero-slot-progress-wrap" class="mt-2.5 w-full h-2 rounded-full bg-slate-200/90 dark:bg-slate-800 overflow-hidden">
+                <div id="hero-slot-progress" class="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full transition-all duration-500" style="width: 70%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Strip: Up Next Preview + Quick Action -->
+        <div class="mt-6 pt-4 border-t border-brand-600/10 dark:border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider bg-brand-600/10 text-brand-700 dark:bg-brand-400/15 dark:text-brand-200 shrink-0">
+              UP NEXT
+            </span>
+            <div id="up-next-summary" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 truncate">
+              No further sessions scheduled today
+            </div>
+          </div>
+          <button type="button" id="hero-inspect-btn" onclick="inspectHeroSlot()"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-brand-700 to-brand-600 hover:from-brand-600 hover:to-brand-500 text-white shadow-sm transition-all cursor-pointer shrink-0">
+            <span>Class Details</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TODAY'S INTERACTIVE TIMELINE -->
+    <section aria-labelledby="today-heading" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h2 id="today-heading" class="text-lg sm:text-xl font-black tracking-tight text-brand-700 dark:text-white">
+              Active Day Schedule
+            </h2>
+            <span id="active-day-pill" class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-brand-700 text-white shadow-xs">
+              Friday
+            </span>
+            <span id="sim-indicator-pill" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+              Simulated View
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 mt-0.5">
+            Showing shared lectures & <strong class="font-extrabold text-brand-700 dark:text-brand-200" id="active-group-inline">Group 6G1</strong> practicals. Click any card for full faculty & room details.
+          </p>
+        </div>
+
+        <!-- Formal Legend -->
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg glass-subcard text-brand-700 dark:text-brand-300">
+            <span class="w-2 h-2 rounded-full bg-brand-600"></span> Theory
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg glass-subcard text-indigo-800 dark:text-indigo-300">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span> Lab / Practical
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg glass-subcard text-emerald-800 dark:text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Ongoing
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg glass-subcard text-slate-600 dark:text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span> Break
+          </span>
+        </div>
+      </div>
+
+      <!-- Today's Cards Grid / Timeline -->
+      <div id="today-timeline-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE WEEKLY TIMETABLE EXPLORER (Same Single Page) -->
+    <section aria-labelledby="weekly-heading" class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 id="weekly-heading" class="text-lg sm:text-xl font-black tracking-tight text-brand-700 dark:text-white">
+            Weekly Timetable Explorer
+          </h2>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+            Browse Monday–Friday sessions or toggle the full 5-day comparison matrix.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Day Tabs -->
+          <div id="week-day-tabs" class="inline-flex flex-wrap p-1 rounded-xl glass-subcard" role="tablist" aria-label="Weekday selector">
+            <button type="button" data-day="MON" onclick="selectWeekDay('MON')" class="week-tab px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer">Mon</button>
+            <button type="button" data-day="TUE" onclick="selectWeekDay('TUE')" class="week-tab px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer">Tue</button>
+            <button type="button" data-day="WED" onclick="selectWeekDay('WED')" class="week-tab px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer">Wed</button>
+            <button type="button" data-day="THU" onclick="selectWeekDay('THU')" class="week-tab px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer">Thu</button>
+            <button type="button" data-day="FRI" onclick="selectWeekDay('FRI')" class="week-tab px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer">Fri</button>
+          </div>
+
+          <!-- View Mode Toggle: Single Day vs Full Week Matrix -->
+          <button type="button" id="btn-week-matrix-toggle" onclick="toggleWeekMatrixMode()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-700 hover:bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            <span id="week-matrix-toggle-label">Full Week Grid</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Single-Day Weekly Inspector View -->
+      <div id="week-single-day-view" class="space-y-3">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Full 5-Day Matrix View (Hidden by default, toggleable) -->
+      <div id="week-full-matrix-view" class="hidden overflow-x-auto pb-2">
+        <div class="min-w-[860px] grid grid-cols-5 gap-3" id="week-matrix-columns">
+          <!-- 5 Weekday columns populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SUBJECT & FACULTY DIRECTORY (Quick Reference Strip) -->
+    <section aria-labelledby="directory-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Subjects Directory -->
+      <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 id="directory-heading" class="text-base sm:text-lg font-black text-brand-700 dark:text-white flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4 text-brand-600 dark:text-amber-400"></i>
+            VI Semester Subject Directory
+          </h2>
+          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Effective 30 Nov 2026</span>
+        </div>
+        <div id="subjects-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Faculty Directory -->
+      <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base sm:text-lg font-black text-brand-700 dark:text-white flex items-center gap-2">
+            <i data-lucide="users" class="w-4 h-4 text-brand-600 dark:text-amber-400"></i>
+            Faculty Legend (SEC-6G)
+          </h2>
+          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">9 Verified</span>
+        </div>
+        <div id="faculty-directory-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-brand-600/10 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <p>
+      <strong class="font-extrabold text-brand-700 dark:text-slate-200">JIET Jodhpur</strong> • Department of CSE (AI & ML) • VI Semester SEC-6G (2026–27)
+    </p>
+    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-500">
+      Source-verified timetable (eff. 30.11.2026). Abbreviations without official legend expansion (NLF, NK) are preserved as specified.
+    </p>
+  </footer>
+
+  <!-- FLOATING CLASS ALARM / BUZZER TOAST BANNER -->
+  <div id="alarm-toast-banner" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 glass-hero rounded-2xl p-4 border-2 border-amber-500 shadow-2xl transition-all">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-md">
+        <i data-lucide="bell-ring" class="w-5 h-5 bell-ringing"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">NEXT CLASS BUZZER</span>
+          <button type="button" onclick="dismissAlarmToast()" class="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white cursor-pointer" aria-label="Dismiss alert">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="alarm-toast-title" class="text-sm font-black text-brand-700 dark:text-white mt-0.5 truncate">
+          DL Lab starts in 5 minutes!
+        </p>
+        <p id="alarm-toast-sub" class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">
+          Dr. Rajendra Kachawaha • Lab 9
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- END OF DAY SUMMARY POPUP MODAL -->
+  <div id="eod-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="eod-modal-title">
+    <div class="w-full max-w-md glass-hero rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl relative overflow-hidden">
+      <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-emerald-500/20 blur-2xl pointer-events-none"></div>
+
+      <div class="flex items-start justify-between gap-3 relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center shadow-lg shrink-0">
+            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-300">College Hours Completed</span>
+            <h3 id="eod-modal-title" class="text-xl font-black text-brand-700 dark:text-white leading-tight">
+              Great Job Today, Yuvraj!
+            </h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeEndOfDayModal()" class="p-2 rounded-xl glass-subcard text-slate-600 dark:text-slate-300 cursor-pointer" aria-label="Close End of Day popup">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p id="eod-summary-message" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 leading-relaxed relative z-10">
+        All scheduled sessions for today (Group 6G1) are wrapped up. Here is your daily recap:
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 relative z-10">
+        <div class="p-3.5 rounded-2xl glass-subcard text-center">
+          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">Classes Attended</span>
+          <strong id="eod-attended-count" class="text-xl font-mono font-black text-emerald-700 dark:text-emerald-300 mt-0.5 block">0 / 6</strong>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-subcard text-center">
+          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">Next College Day</span>
+          <strong id="eod-next-day-label" class="text-sm font-black text-brand-700 dark:text-amber-300 mt-1 block">Monday • 08:00</strong>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1 relative z-10">
+        <button type="button" onclick="closeEndOfDayModal()"
+          class="w-full py-3 px-4 rounded-xl text-xs font-extrabold bg-gradient-to-r from-brand-700 to-brand-600 hover:from-brand-600 hover:to-brand-500 text-white shadow-md transition-all cursor-pointer">
+          Acknowledge & Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTRAIT VIEWER & UPLOAD MODAL -->
+  <div id="photo-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="w-full max-w-sm glass-panel rounded-3xl p-6 space-y-5 text-center shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="photo-modal-title" class="text-base font-black text-brand-700 dark:text-white">Student Portrait</h3>
+        <button type="button" onclick="closePhotoModal()" class="p-2 rounded-xl glass-subcard text-slate-600 dark:text-slate-300 cursor-pointer" aria-label="Close photo modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="w-44 h-44 mx-auto rounded-3xl overflow-hidden ring-4 ring-brand-600/30 shadow-xl bg-brand-800">
+        <img id="modal-photo-preview" src="download.jpeg" alt="Full Portrait Preview"
+          onerror="handlePhotoLoadError(this)"
+          class="w-full h-full object-cover object-top" />
+      </div>
+
+      <p class="text-xs font-medium text-slate-600 dark:text-slate-300">
+        Your portrait is displayed in your Hero header. You can upload a new photo anytime and it will stay saved locally in your browser.
+      </p>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="triggerPhotoUpload()" class="flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-brand-700 hover:bg-brand-600 text-white cursor-pointer flex items-center justify-center gap-1.5">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span>Upload New Photo</span>
+        </button>
+        <button type="button" onclick="restoreDefaultPhoto()" class="py-2.5 px-3 rounded-xl text-xs font-bold glass-subcard text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 cursor-pointer" title="Reset to default download.jpeg">
+          Default
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASS DETAILS MODAL / BOTTOM SHEET -->
+  <div id="class-detail-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-subject-title">
+    <div class="w-full sm:max-w-lg glass-panel rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 space-y-5 transform transition-all">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modal-code-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-black bg-brand-700 text-white">DL</span>
+            <span id="modal-type-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-brand-600/15 text-brand-700 dark:text-brand-200">THEORY</span>
+            <span id="modal-group-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold glass-subcard text-slate-700 dark:text-slate-300">SHARED</span>
+          </div>
+          <h3 id="modal-subject-title" class="mt-2 text-xl font-black text-brand-700 dark:text-white">
+            Deep Learning
+          </h3>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="p-2 rounded-xl glass-subcard text-slate-600 dark:text-slate-300 cursor-pointer" aria-label="Close details">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div class="p-3.5 rounded-2xl glass-subcard">
+          <span class="text-slate-500 dark:text-slate-400 font-bold block mb-0.5">Day & Time</span>
+          <strong id="modal-day-time" class="text-brand-700 dark:text-white font-mono font-extrabold text-sm">Monday • 09:50–10:40</strong>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-subcard">
+          <span class="text-slate-500 dark:text-slate-400 font-bold block mb-0.5">Room / Laboratory</span>
+          <strong id="modal-room" class="text-brand-700 dark:text-white font-extrabold text-sm">Classroom (SEC-6G)</strong>
+        </div>
+        <div class="col-span-2 p-3.5 rounded-2xl glass-subcard">
+          <span class="text-slate-500 dark:text-slate-400 font-bold block mb-0.5">Assigned Faculty</span>
+          <strong id="modal-faculty" class="text-brand-700 dark:text-white font-extrabold text-sm">Dr. Rajendra Kachawaha (RK)</strong>
+        </div>
+      </div>
+
+      <div id="modal-note-box" class="hidden p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-xs font-semibold text-amber-900 dark:text-amber-200 flex items-start gap-2">
+        <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+        <span id="modal-note-text">Source note</span>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 gap-3">
+        <button type="button" id="modal-attend-btn" onclick="toggleModalAttendance()"
+          class="flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-emerald-700 hover:bg-emerald-600 text-white transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span id="modal-attend-label">Mark Class as Taking / Attended</span>
+        </button>
+        <button type="button" onclick="closeDetailModal()" class="py-2.5 px-4 rounded-xl text-xs font-extrabold glass-subcard text-slate-700 dark:text-slate-200 cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="w-full max-w-sm glass-panel rounded-3xl shadow-2xl p-6 space-y-4">
+      <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-700 dark:text-rose-400 flex items-center justify-center">
+        <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <h3 id="reset-modal-title" class="text-lg font-black text-brand-700 dark:text-white">Reset Personal Preferences?</h3>
+        <p class="mt-1 text-xs font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+          This will clear your saved student name, custom uploaded photo, selected lab group (resetting to 6G1), theme preference, and today's class check-ins.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-subcard text-slate-700 dark:text-slate-200 cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmResetPreferences()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white shadow-sm cursor-pointer">
+          Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION DATA & ENGINE SCRIPT -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. OFFICIAL JIET SEC-6G (AI & ML) VI SEMESTER MASTER TIMETABLE DATA
+     *    Effective From: 30 November 2026 | Academic Session: 2026–27
+     * ============================================================================
+     */
+    const WEEKDAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI'];
+    const DAY_NAMES = {
+      MON: 'Monday',
+      TUE: 'Tuesday',
+      WED: 'Wednesday',
+      THU: 'Thursday',
+      FRI: 'Friday',
+      SAT: 'Saturday',
+      SUN: 'Sunday'
+    };
+
+    const SUBJECTS = {
+      BDA: { code: 'BDA', title: 'Big Data Analytics', defaultType: 'THEORY' },
+      ISS: { code: 'ISS', title: 'Information System Security', defaultType: 'THEORY' },
+      CCV: { code: 'CCV', title: 'Cloud Computing and Virtualization', defaultType: 'THEORY' },
+      DL: { code: 'DL', title: 'Deep Learning', defaultType: 'THEORY' },
+      NLPCV: { code: 'NLPCV', title: 'NLP & Computer Vision', defaultType: 'THEORY' },
+      MOOC: { code: 'MOOC', title: 'MOOC Course-V', defaultType: 'THEORY' },
+      PS: {
+        code: 'PS',
+        title: 'Professional Skills-II',
+        defaultType: 'THEORY',
+        sourceNote: 'Official timetable lists faculty initials "NK" for PS; full name is not specified in the faculty directory.'
+      },
+      SEGC: { code: 'SEGC', title: 'Skill Enhancement Generic Courses-VI', defaultType: 'THEORY' },
+      NLF: {
+        code: 'NLF',
+        title: 'NLF (As mentioned in official timetable)',
+        defaultType: 'ACTIVITY',
+        sourceNote: 'Abbreviation NLF appears directly in the official JIET timetable; full expansion and faculty are not specified in the legend.'
+      },
+      ADV_CODING: {
+        code: 'ADV_CODING',
+        displayCode: 'Advance Coding',
+        title: 'Advance Coding',
+        defaultType: 'ACTIVITY',
+        sourceNote: 'Scheduled as a continuous block in the official JIET SEC-6G timetable; faculty is not specified in the legend.'
+      },
+      CCV_LAB: { code: 'CCV_LAB', displayCode: 'CCV Lab', title: 'Cloud Computing & Virtualization Lab', defaultType: 'LAB' },
+      BDA_LAB: { code: 'BDA_LAB', displayCode: 'BDA Lab', title: 'Big Data Analytics Lab', defaultType: 'LAB' },
+      DL_LAB: { code: 'DL_LAB', displayCode: 'DL Lab', title: 'Deep Learning Lab', defaultType: 'LAB' },
+      NLPCV_LAB: { code: 'NLPCV_LAB', displayCode: 'NLPCV Lab', title: 'NLP & Computer Vision Lab', defaultType: 'LAB' },
+      BREAK: { code: 'BREAK', displayCode: 'Break', title: 'Mid-Day Recess / Break', defaultType: 'BREAK' }
+    };
+
+    const FACULTY = {
+      AS: { id: 'AS', name: 'Dr. Ashish Sharma' },
+      PP: { id: 'PP', name: 'Dr. Pratibha Peshwa' },
+      SG: { id: 'SG', name: 'Dr. Sunita Godara' },
+      HS: { id: 'HS', name: 'Mr. Harish Soni' },
+      KB: { id: 'KB', name: 'Dr. Kamlesh Bhandari' },
+      VM: { id: 'VM', name: 'Mr. Vinay Mathur' },
+      KPR: { id: 'KPR', name: 'Ms. Khushboo Parashar' },
+      SHS: { id: 'SHS', name: 'Ms. Shalini Sharma' },
+      RK: { id: 'RK', name: 'Dr. Rajendra Kachawaha' },
+      NK: { id: 'NK', name: 'NK (Not specified in faculty legend)', unverified: true }
+    };
+
+    const SCHEDULE_SLOTS = [
+      // MONDAY
+      { id: 'MON-1', day: 'MON', start: '08:00', end: '09:00', subjectCode: 'SEGC', sessionType: 'THEORY', group: 'ALL', facultyId: 'KB' },
+      { id: 'MON-2', day: 'MON', start: '09:00', end: '09:50', subjectCode: 'NLPCV', sessionType: 'THEORY', group: 'ALL', facultyId: 'KPR' },
+      { id: 'MON-3', day: 'MON', start: '09:50', end: '10:40', subjectCode: 'DL', sessionType: 'THEORY', group: 'ALL', facultyId: 'RK' },
+      { id: 'MON-4', day: 'MON', start: '10:40', end: '11:30', subjectCode: 'BDA', sessionType: 'THEORY', group: 'ALL', facultyId: 'PP' },
+      { id: 'MON-BRK', day: 'MON', start: '11:30', end: '12:30', subjectCode: 'BREAK', sessionType: 'BREAK', group: 'ALL' },
+      { id: 'MON-5', day: 'MON', start: '12:30', end: '13:20', subjectCode: 'CCV', sessionType: 'THEORY', group: 'ALL', facultyId: 'SG' },
+      { id: 'MON-6G1', day: 'MON', start: '13:20', end: '14:10', subjectCode: 'NLF', sessionType: 'ACTIVITY', group: '6G1', notes: 'Group 6G1 afternoon slot (13:20–14:10) as per official timetable.' },
+      { id: 'MON-6G2', day: 'MON', start: '14:10', end: '15:00', subjectCode: 'CCV_LAB', sessionType: 'LAB', group: '6G2', facultyId: 'SG', room: 'Lab 9' },
+
+      // TUESDAY
+      { id: 'TUE-1', day: 'TUE', start: '08:00', end: '09:00', subjectCode: 'SEGC', sessionType: 'THEORY', group: 'ALL', facultyId: 'KB' },
+      { id: 'TUE-2', day: 'TUE', start: '09:00', end: '09:50', subjectCode: 'NLPCV', sessionType: 'THEORY', group: 'ALL', facultyId: 'KPR' },
+      { id: 'TUE-3', day: 'TUE', start: '09:50', end: '10:40', subjectCode: 'DL', sessionType: 'THEORY', group: 'ALL', facultyId: 'RK' },
+      { id: 'TUE-4', day: 'TUE', start: '10:40', end: '11:30', subjectCode: 'NLF', sessionType: 'ACTIVITY', group: 'ALL' },
+      { id: 'TUE-BRK', day: 'TUE', start: '11:30', end: '12:30', subjectCode: 'BREAK', sessionType: 'BREAK', group: 'ALL' },
+      { id: 'TUE-5', day: 'TUE', start: '12:30', end: '13:20', subjectCode: 'CCV', sessionType: 'THEORY', group: 'ALL', facultyId: 'SG' },
+      { id: 'TUE-6G1', day: 'TUE', start: '13:20', end: '14:10', subjectCode: 'CCV_LAB', sessionType: 'LAB', group: '6G1', facultyId: 'SG', room: 'Lab 9' },
+      { id: 'TUE-6G2', day: 'TUE', start: '14:10', end: '15:00', subjectCode: 'BDA_LAB', sessionType: 'LAB', group: '6G2', facultyId: 'SHS', room: 'Lab 10' },
+
+      // WEDNESDAY
+      { id: 'WED-1', day: 'WED', start: '08:00', end: '09:50', subjectCode: 'PS', sessionType: 'THEORY', group: 'ALL', facultyId: 'NK', notes: 'Merged double-period session (08:00–09:50). Faculty initials NK appear in timetable.' },
+      { id: 'WED-2', day: 'WED', start: '09:50', end: '10:40', subjectCode: 'ISS', sessionType: 'THEORY', group: 'ALL', facultyId: 'VM' },
+      { id: 'WED-3', day: 'WED', start: '10:40', end: '11:30', subjectCode: 'NLPCV', sessionType: 'THEORY', group: 'ALL', facultyId: 'KPR' },
+      { id: 'WED-BRK', day: 'WED', start: '11:30', end: '12:30', subjectCode: 'BREAK', sessionType: 'BREAK', group: 'ALL' },
+      { id: 'WED-4', day: 'WED', start: '12:30', end: '13:20', subjectCode: 'CCV', sessionType: 'THEORY', group: 'ALL', facultyId: 'SG' },
+      { id: 'WED-6G1', day: 'WED', start: '13:20', end: '14:10', subjectCode: 'BDA_LAB', sessionType: 'LAB', group: '6G1', facultyId: 'SHS', room: 'Lab 10' },
+      { id: 'WED-6G2', day: 'WED', start: '14:10', end: '15:00', subjectCode: 'DL_LAB', sessionType: 'LAB', group: '6G2', facultyId: 'RK', room: 'Lab 9' },
+
+      // THURSDAY
+      { id: 'THU-1', day: 'THU', start: '08:00', end: '09:00', subjectCode: 'MOOC', sessionType: 'THEORY', group: 'ALL', facultyId: 'HS' },
+      { id: 'THU-2', day: 'THU', start: '09:00', end: '09:50', subjectCode: 'BDA', sessionType: 'THEORY', group: 'ALL', facultyId: 'PP' },
+      { id: 'THU-3', day: 'THU', start: '09:50', end: '10:40', subjectCode: 'ISS', sessionType: 'THEORY', group: 'ALL', facultyId: 'VM' },
+      { id: 'THU-4', day: 'THU', start: '10:40', end: '11:30', subjectCode: 'NLF', sessionType: 'ACTIVITY', group: 'ALL' },
+      { id: 'THU-5', day: 'THU', start: '11:30', end: '14:10', subjectCode: 'ADV_CODING', sessionType: 'ACTIVITY', group: 'ALL', notes: 'Extended Advance Coding block (11:30–14:10) as shown in the official SEC-6G timetable.' },
+      { id: 'THU-6G1', day: 'THU', start: '13:20', end: '14:10', subjectCode: 'DL_LAB', sessionType: 'LAB', group: '6G1', facultyId: 'RK', room: 'Lab 9' },
+      { id: 'THU-6G2', day: 'THU', start: '14:10', end: '15:00', subjectCode: 'NLPCV_LAB', sessionType: 'LAB', group: '6G2', facultyId: 'AS', room: 'Lab 10' },
+
+      // FRIDAY
+      { id: 'FRI-1', day: 'FRI', start: '08:00', end: '09:50', subjectCode: 'ADV_CODING', sessionType: 'ACTIVITY', group: 'ALL', notes: 'Merged morning Advance Coding session (08:00–09:50).' },
+      { id: 'FRI-2', day: 'FRI', start: '09:50', end: '10:40', subjectCode: 'ISS', sessionType: 'THEORY', group: 'ALL', facultyId: 'VM' },
+      { id: 'FRI-3', day: 'FRI', start: '10:40', end: '11:30', subjectCode: 'DL', sessionType: 'THEORY', group: 'ALL', facultyId: 'RK' },
+      { id: 'FRI-BRK', day: 'FRI', start: '11:30', end: '12:30', subjectCode: 'BREAK', sessionType: 'BREAK', group: 'ALL' },
+      { id: 'FRI-4', day: 'FRI', start: '12:30', end: '13:20', subjectCode: 'BDA', sessionType: 'THEORY', group: 'ALL', facultyId: 'PP' },
+      { id: 'FRI-6G1', day: 'FRI', start: '13:20', end: '14:10', subjectCode: 'NLPCV_LAB', sessionType: 'LAB', group: '6G1', facultyId: 'AS', room: 'Lab 9' },
+      { id: 'FRI-6G2', day: 'FRI', start: '14:10', end: '15:00', subjectCode: 'NLF', sessionType: 'ACTIVITY', group: '6G2', notes: 'Group 6G2 afternoon slot (14:10–15:00) as per official timetable.' }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. APPLICATION STATE & SAFE LOCALSTORAGE PERSISTENCE
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'jiet_sec6g_planner_v2';
+
+    const state = {
+      studentName: 'Yuvraj Singh',
+      studentPhoto: 'download.jpeg',
+      groupId: '6G1', // '6G1' | '6G2'
+      theme: 'light', // 'light' | 'dark'
+      alarmEnabled: true,
+      attendedMap: {}, // { '2026-12-11_FRI-1': true }
+      triggeredAlerts: {}, // tracks fired alarms & EOD popups per day so they don't loop
+      selectedWeekDay: 'MON',
+      fullWeekMatrix: false,
+      simulation: {
+        enabled: false,
+        day: 'FRI',
+        minutesFromMidnight: 870 // 14:30
+      },
+      activeModalSlotId: null,
+      heroInspectSlotId: null,
+      storageAvailable: true
+    };
+
+    function loadPreferences() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.groupId === '6G1' || parsed.groupId === '6G2') {
+            state.groupId = parsed.groupId;
+          }
+          if (parsed.theme === 'light' || parsed.theme === 'dark') {
+            state.theme = parsed.theme;
+          }
+          if (typeof parsed.alarmEnabled === 'boolean') {
+            state.alarmEnabled = parsed.alarmEnabled;
+          }
+          if (typeof parsed.studentName === 'string' && parsed.studentName.trim().length > 0) {
+            state.studentName = parsed.studentName.trim().slice(0, 36);
+          }
+          if (typeof parsed.studentPhoto === 'string' && parsed.studentPhoto.trim().length > 0) {
+            state.studentPhoto = parsed.studentPhoto;
+          }
+          if (parsed.attendedMap && typeof parsed.attendedMap === 'object') {
+            state.attendedMap = parsed.attendedMap;
+          }
+        }
+      } catch (err) {
+        state.storageAvailable = false;
+        document.getElementById('storage-banner').classList.remove('hidden');
+      }
+    }
+
+    function savePreferences() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          schemaVersion: 2,
+          studentName: state.studentName,
+          studentPhoto: state.studentPhoto,
+          groupId: state.groupId,
+          theme: state.theme,
+          alarmEnabled: state.alarmEnabled,
+          attendedMap: state.attendedMap
+        }));
+      } catch (err) {
+        state.storageAvailable = false;
+        document.getElementById('storage-banner').classList.remove('hidden');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2B. WEB AUDIO API CLASS BUZZER & END-OF-DAY POPUP CONTROLLER
+     * ============================================================================
+     */
+    let audioCtx = null;
+
+    function playSynthesizedBuzzerTone(isEndOfDay = false) {
+      if (!state.alarmEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const notes = isEndOfDay ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 880, 659.25, 987.77];
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = isEndOfDay ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.15);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + idx * 0.16);
+          osc.stop(now + idx * 0.16 + 0.16);
+        });
+      } catch (e) {
+        // Audio playback may require user gesture first; visual toast still displays
+      }
+    }
+
+    function toggleAlarmSound() {
+      state.alarmEnabled = !state.alarmEnabled;
+      savePreferences();
+      updateAlarmUI();
+      if (state.alarmEnabled) {
+        playSynthesizedBuzzerTone(false);
+      }
+    }
+
+    function updateAlarmUI() {
+      const labelEl = document.getElementById('alarm-status-label');
+      const iconEl = document.getElementById('alarm-bell-icon');
+      const pillText = document.getElementById('hero-alarm-text');
+      if (labelEl) labelEl.textContent = state.alarmEnabled ? 'Alarm On' : 'Muted';
+      if (pillText) pillText.textContent = state.alarmEnabled ? '5m Pre-Class Buzzer Armed' : 'Class Buzzer Muted';
+      if (iconEl) {
+        iconEl.setAttribute('data-lucide', state.alarmEnabled ? 'bell-ring' : 'bell-off');
+        lucide.createIcons();
+      }
+    }
+
+    let toastTimeout = null;
+    function triggerClassBuzzer(titleText, forceSound = false, subText = 'JIET SEC-6G Schedule Alert') {
+      const banner = document.getElementById('alarm-toast-banner');
+      document.getElementById('alarm-toast-title').textContent = titleText;
+      document.getElementById('alarm-toast-sub').textContent = subText;
+      banner.classList.remove('hidden');
+      lucide.createIcons();
+
+      if (forceSound || state.alarmEnabled) {
+        playSynthesizedBuzzerTone(false);
+      }
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 9000);
+    }
+
+    function dismissAlarmToast() {
+      document.getElementById('alarm-toast-banner').classList.add('hidden');
+    }
+
+    function getNextCollegeDayStart(currentDayCode) {
+      const idx = WEEKDAYS.indexOf(currentDayCode);
+      const nextCode = idx >= 0 && idx < WEEKDAYS.length - 1 ? WEEKDAYS[idx + 1] : 'MON';
+      const nextSlots = getSlotsForDayAndGroup(nextCode, state.groupId);
+      const firstStart = nextSlots[0] ? nextSlots[0].start : '08:00';
+      return `${DAY_NAMES[nextCode]} • ${firstStart}`;
+    }
+
+    function openEndOfDayModal(playSound = false) {
+      const evalState = evaluateScheduleState();
+      const classSlots = (evalState.slots || []).filter(s => s.sessionType !== 'BREAK');
+      const total = classSlots.length;
+      const taken = classSlots.filter(s => state.attendedMap[`${evalState.dateKey}_${s.id}`]).length;
+
+      const firstName = (state.studentName || 'Yuvraj').split(' ')[0];
+      document.getElementById('eod-modal-title').textContent = `Day Complete, ${firstName}!`;
+      document.getElementById('eod-summary-message').textContent =
+        `All college lectures & labs for ${DAY_NAMES[evalState.activeDay]} (Group ${state.groupId}) are finished.`;
+      document.getElementById('eod-attended-count').textContent = `${taken} / ${total}`;
+      document.getElementById('eod-next-day-label').textContent = getNextCollegeDayStart(evalState.activeDay);
+
+      document.getElementById('eod-modal').classList.remove('hidden');
+      lucide.createIcons();
+
+      if (playSound) {
+        playSynthesizedBuzzerTone(true);
+      }
+    }
+
+    function closeEndOfDayModal() {
+      document.getElementById('eod-modal').classList.add('hidden');
+    }
+
+    function checkAutomatedAlarmsAndEOD(evalState) {
+      if (!WEEKDAYS.includes(evalState.activeDay)) return;
+
+      // 1. Pre-Class Buzzer (triggers when 5 minutes or 0 minutes remain before next class starts)
+      if (evalState.nextSlot && evalState.nextSlot.sessionType !== 'BREAK') {
+        const startMins = timeToMinutes(evalState.nextSlot.start);
+        const diff = startMins - evalState.activeMinutes;
+        const meta = resolveSubjectMeta(evalState.nextSlot);
+        const roomInfo = evalState.nextSlot.room ? ` in ${evalState.nextSlot.room}` : '';
+
+        if (diff > 4.9 && diff <= 5.05) {
+          const key5m = `${evalState.dateKey}_${evalState.nextSlot.id}_5M`;
+          if (!state.triggeredAlerts[key5m]) {
+            state.triggeredAlerts[key5m] = true;
+            triggerClassBuzzer(
+              `${meta.code} starts in 5 mins!`,
+              false,
+              `${evalState.nextSlot.start}–${evalState.nextSlot.end}${roomInfo}`
+            );
+          }
+        } else if (diff >= -0.05 && diff <= 0.08) {
+          const keyStart = `${evalState.dateKey}_${evalState.nextSlot.id}_START`;
+          if (!state.triggeredAlerts[keyStart]) {
+            state.triggeredAlerts[keyStart] = true;
+            triggerClassBuzzer(
+              `${meta.code} is starting now!`,
+              false,
+              `${resolveFacultyDisplay(evalState.nextSlot.facultyId)}${roomInfo}`
+            );
+          }
+        }
+      }
+
+      // 2. End-Of-Day Automatic Popup (triggers once when college day finishes after 15:00)
+      if (evalState.status === 'FINISHED') {
+        const eodKey = `${evalState.dateKey}_EOD_SHOWN`;
+        if (!state.triggeredAlerts[eodKey]) {
+          state.triggeredAlerts[eodKey] = true;
+          openEndOfDayModal(true);
+        }
+      }
+    }
+
+    function applyStudentPhotoUI() {
+      const heroImg = document.getElementById('student-photo');
+      const modalImg = document.getElementById('modal-photo-preview');
+      if (heroImg) {
+        heroImg.onerror = function() { window.handlePhotoLoadError(heroImg); };
+        heroImg.src = state.studentPhoto || 'download.jpeg';
+      }
+      if (modalImg) {
+        modalImg.onerror = function() { window.handlePhotoLoadError(modalImg); };
+        modalImg.src = state.studentPhoto || 'download.jpeg';
+      }
+    }
+
+    function triggerPhotoUpload() {
+      const input = document.getElementById('photo-file-input');
+      if (input) input.click();
+    }
+
+    function handlePhotoFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        // Resize image smoothly via canvas so it fits comfortably in LocalStorage
+        const tempImg = new Image();
+        tempImg.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 360;
+          let w = tempImg.width;
+          let h = tempImg.height;
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h >= w && h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(tempImg, 0, 0, w, h);
+          state.studentPhoto = canvas.toDataURL('image/jpeg', 0.88);
+          savePreferences();
+          applyStudentPhotoUI();
+        };
+        tempImg.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function restoreDefaultPhoto() {
+      state.studentPhoto = 'download.jpeg';
+      savePreferences();
+      applyStudentPhotoUI();
+    }
+
+    function openPhotoModal() {
+      applyStudentPhotoUI();
+      document.getElementById('photo-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-modal').classList.add('hidden');
+    }
+
+    /**
+     * ============================================================================
+     * 3. TIME & SCHEDULE CALCULATION ENGINE
+     * ============================================================================
+     */
+    function timeToMinutes(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function minutesToHHMM(totalMins) {
+      const clamped = Math.max(0, Math.min(23 * 60 + 59, Math.floor(totalMins)));
+      const h = String(Math.floor(clamped / 60)).padStart(2, '0');
+      const m = String(clamped % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    function formatDuration(mins) {
+      const safe = Math.max(0, Math.round(mins));
+      if (safe < 60) return `${safe} min`;
+      const h = Math.floor(safe / 60);
+      const m = safe % 60;
+      return m === 0 ? `${h} hr` : `${h}h ${m}m`;
+    }
+
+    function getDayCodeFromDate(dateObj) {
+      const map = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      return map[dateObj.getDay()];
+    }
+
+    function getDateStamp(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getSlotsForDayAndGroup(dayCode, groupId) {
+      return SCHEDULE_SLOTS
+        .filter(slot => slot.day === dayCode && (slot.group === 'ALL' || slot.group === groupId))
+        .sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+    }
+
+    function resolveFacultyDisplay(facultyId) {
+      if (!facultyId) return 'Not specified in official timetable';
+      const fac = FACULTY[facultyId];
+      if (!fac) return `${facultyId} (Not specified)`;
+      return fac.unverified ? fac.name : `${fac.name} (${fac.id})`;
+    }
+
+    function resolveSubjectMeta(slot) {
+      const subj = SUBJECTS[slot.subjectCode] || {
+        code: slot.subjectCode,
+        title: slot.subjectCode,
+        defaultType: slot.sessionType
+      };
+      return {
+        code: subj.displayCode || subj.code,
+        rawCode: subj.code,
+        title: subj.title,
+        sourceNote: slot.notes || subj.sourceNote || null
+      };
+    }
+
+    /**
+     * Evaluate live or simulated class status
+     */
+    function evaluateScheduleState() {
+      const now = new Date();
+      const realDayCode = getDayCodeFromDate(now);
+      const realMinutes = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+
+      const activeDay = state.simulation.enabled ? state.simulation.day : realDayCode;
+      const activeMinutes = state.simulation.enabled ? state.simulation.minutesFromMidnight : realMinutes;
+      const dateKey = state.simulation.enabled ? `SIM_${activeDay}` : getDateStamp(now);
+
+      const slots = getSlotsForDayAndGroup(activeDay, state.groupId);
+
+      // Weekend / No classes check
+      if (!WEEKDAYS.includes(activeDay) || slots.length === 0) {
+        const mondaySlots = getSlotsForDayAndGroup('MON', state.groupId);
+        return {
+          status: 'WEEKEND',
+          activeDay,
+          activeMinutes,
+          dateKey,
+          slots: [],
+          currentSlot: null,
+          nextSlot: mondaySlots[0] || null,
+          countdownLabel: 'NEXT WEEK',
+          countdownText: 'Monday 08:00',
+          progressPercent: 0
+        };
+      }
+
+      let currentSlot = null;
+      let nextSlot = null;
+
+      for (const slot of slots) {
+        const s = timeToMinutes(slot.start);
+        const e = timeToMinutes(slot.end);
+        if (activeMinutes >= s && activeMinutes < e) {
+          currentSlot = slot;
+        } else if (activeMinutes < s && !nextSlot) {
+          nextSlot = slot;
+        }
+      }
+
+      if (currentSlot) {
+        const s = timeToMinutes(currentSlot.start);
+        const e = timeToMinutes(currentSlot.end);
+        const remaining = Math.ceil(e - activeMinutes);
+        const pct = Math.min(100, Math.max(0, ((activeMinutes - s) / (e - s)) * 100));
+        const isBreak = currentSlot.sessionType === 'BREAK';
+
+        return {
+          status: isBreak ? 'BREAK' : 'ONGOING',
+          activeDay,
+          activeMinutes,
+          dateKey,
+          slots,
+          currentSlot,
+          nextSlot,
+          countdownLabel: isBreak ? 'BREAK ENDS IN' : 'ENDS IN',
+          countdownText: formatDuration(remaining),
+          progressPercent: pct
+        };
+      }
+
+      if (nextSlot) {
+        const s = timeToMinutes(nextSlot.start);
+        const untilStart = Math.ceil(s - activeMinutes);
+        const firstStart = timeToMinutes(slots[0].start);
+        const isBeforeFirst = activeMinutes < firstStart;
+
+        return {
+          status: isBeforeFirst ? 'BEFORE' : 'UPCOMING',
+          activeDay,
+          activeMinutes,
+          dateKey,
+          slots,
+          currentSlot: null,
+          nextSlot,
+          countdownLabel: 'STARTS IN',
+          countdownText: formatDuration(untilStart),
+          progressPercent: 0
+        };
+      }
+
+      // After last class
+      return {
+        status: 'FINISHED',
+        activeDay,
+        activeMinutes,
+        dateKey,
+        slots,
+        currentSlot: null,
+        nextSlot: null,
+        countdownLabel: 'STATUS',
+        countdownText: 'All Done',
+        progressPercent: 100
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 4. UI RENDERING FUNCTIONS
+     * ============================================================================
+     */
+    function applyThemeUI() {
+      const root = document.documentElement;
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    }
+
+    function updateGroupButtonsUI() {
+      const btn1 = document.getElementById('btn-group-6G1');
+      const btn2 = document.getElementById('btn-group-6G2');
+      const activeClasses = ['bg-gradient-to-r', 'from-brand-700', 'to-brand-500', 'text-white', 'shadow-sm'];
+      const inactiveClasses = ['text-slate-700', 'dark:text-slate-300', 'hover:text-brand-700', 'dark:hover:text-white'];
+
+      if (state.groupId === '6G1') {
+        btn1.classList.add(...activeClasses);
+        btn1.classList.remove(...inactiveClasses);
+        btn2.classList.remove(...activeClasses);
+        btn2.classList.add(...inactiveClasses);
+      } else {
+        btn2.classList.add(...activeClasses);
+        btn2.classList.remove(...inactiveClasses);
+        btn1.classList.remove(...activeClasses);
+        btn1.classList.add(...inactiveClasses);
+      }
+
+      document.getElementById('hero-group-pill').textContent = state.groupId;
+      document.getElementById('active-group-inline').textContent = `Group ${state.groupId}`;
+    }
+
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const hrs = now.getHours();
+      let greeting = 'Good evening';
+      if (hrs < 12) greeting = 'Good morning';
+      else if (hrs < 17) greeting = 'Good afternoon';
+
+      document.getElementById('greeting-text').textContent = greeting;
+
+      const dateStr = now.toLocaleDateString('en-IN', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+      document.getElementById('hero-date-label').textContent = dateStr;
+
+      const timeStr = now.toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      document.getElementById('hero-clock-label').textContent = state.simulation.enabled
+        ? `SIM ${minutesToHHMM(state.simulation.minutesFromMidnight)}`
+        : timeStr;
+    }
+
+    function renderHeroTracker(evalState) {
+      const badgeEl = document.getElementById('live-status-badge');
+      const statusTextEl = document.getElementById('live-status-text');
+      const typeBadgeEl = document.getElementById('hero-slot-type-badge');
+      const roomBadgeEl = document.getElementById('hero-slot-room-badge');
+      const roomTextEl = document.getElementById('hero-slot-room');
+      const titleEl = document.getElementById('hero-class-title');
+      const subtitleEl = document.getElementById('hero-class-subtitle');
+      const timeEl = document.getElementById('hero-class-time');
+      const facEl = document.getElementById('hero-class-faculty');
+      const cdLabelEl = document.getElementById('hero-countdown-label');
+      const cdValEl = document.getElementById('hero-countdown-value');
+      const progressEl = document.getElementById('hero-slot-progress');
+      const upNextEl = document.getElementById('up-next-summary');
+      const inspectBtn = document.getElementById('hero-inspect-btn');
+
+      // Reset badge styling
+      badgeEl.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border';
+
+      const targetSlot = evalState.currentSlot || evalState.nextSlot;
+      state.heroInspectSlotId = targetSlot ? targetSlot.id : null;
+      inspectBtn.classList.toggle('hidden', !targetSlot);
+
+      if (evalState.status === 'ONGOING') {
+        badgeEl.classList.add('bg-emerald-500/15', 'text-emerald-800', 'dark:text-emerald-300', 'border-emerald-500/35');
+        statusTextEl.textContent = 'HAPPENING NOW';
+      } else if (evalState.status === 'BREAK') {
+        badgeEl.classList.add('bg-slate-500/15', 'text-slate-800', 'dark:text-slate-300', 'border-slate-500/35');
+        statusTextEl.textContent = 'BREAK INTERVAL';
+      } else if (evalState.status === 'BEFORE' || evalState.status === 'UPCOMING') {
+        badgeEl.classList.add('bg-brand-600/15', 'text-brand-700', 'dark:text-brand-200', 'border-brand-600/30');
+        statusTextEl.textContent = evalState.status === 'BEFORE' ? 'UPCOMING FIRST CLASS' : 'UPCOMING NEXT';
+      } else if (evalState.status === 'WEEKEND') {
+        badgeEl.classList.add('bg-indigo-500/15', 'text-indigo-800', 'dark:text-indigo-300', 'border-indigo-500/30');
+        statusTextEl.textContent = 'NO CLASSES TODAY (WEEKEND)';
+      } else {
+        badgeEl.classList.add('bg-emerald-500/15', 'text-emerald-800', 'dark:text-emerald-300', 'border-emerald-500/30');
+        statusTextEl.textContent = "YOU'RE DONE FOR TODAY";
+      }
+
+      if (targetSlot) {
+        const meta = resolveSubjectMeta(targetSlot);
+        titleEl.textContent = meta.code;
+        subtitleEl.textContent = meta.title;
+        timeEl.textContent = `${targetSlot.start} – ${targetSlot.end}`;
+        facEl.textContent = targetSlot.sessionType === 'BREAK'
+          ? 'Recess / Lunch Hour'
+          : resolveFacultyDisplay(targetSlot.facultyId);
+
+        // Session Type Pill
+        typeBadgeEl.className = 'px-2.5 py-0.5 rounded-lg text-[11px] font-black uppercase tracking-wider';
+        if (targetSlot.sessionType === 'LAB') {
+          typeBadgeEl.classList.add('bg-indigo-500/15', 'text-indigo-800', 'dark:text-indigo-300');
+          typeBadgeEl.textContent = `LAB • ${targetSlot.group === 'ALL' ? 'SEC-6G' : targetSlot.group}`;
+        } else if (targetSlot.sessionType === 'BREAK') {
+          typeBadgeEl.classList.add('bg-slate-200/80', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+          typeBadgeEl.textContent = 'BREAK';
+        } else {
+          typeBadgeEl.classList.add('bg-brand-600/15', 'text-brand-700', 'dark:text-brand-200');
+          typeBadgeEl.textContent = targetSlot.group === 'ALL' ? 'THEORY • SHARED' : `SLOT • ${targetSlot.group}`;
+        }
+
+        // Room Pill
+        if (targetSlot.room) {
+          roomBadgeEl.classList.remove('hidden');
+          roomTextEl.textContent = targetSlot.room;
+        } else if (targetSlot.sessionType !== 'BREAK') {
+          roomBadgeEl.classList.remove('hidden');
+          roomTextEl.textContent = 'SEC-6G Room';
+        } else {
+          roomBadgeEl.classList.add('hidden');
+        }
+      } else {
+        typeBadgeEl.className = 'px-2.5 py-0.5 rounded-lg text-[11px] font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        typeBadgeEl.textContent = 'COMPLETED';
+        roomBadgeEl.classList.add('hidden');
+        titleEl.textContent = 'College Hours Over';
+        subtitleEl.textContent = `All scheduled classes for ${DAY_NAMES[evalState.activeDay]} (${state.groupId}) are complete.`;
+        timeEl.textContent = '08:00 – 15:00 Completed';
+        facEl.textContent = 'JIET SEC-6G';
+      }
+
+      cdLabelEl.textContent = evalState.countdownLabel;
+      cdValEl.textContent = evalState.countdownText;
+      progressEl.style.width = `${evalState.progressPercent}%`;
+
+      // Up Next Line
+      if (evalState.status === 'ONGOING' || evalState.status === 'BREAK') {
+        if (evalState.nextSlot) {
+          const nextMeta = resolveSubjectMeta(evalState.nextSlot);
+          const roomSuffix = evalState.nextSlot.room ? ` • ${evalState.nextSlot.room}` : '';
+          upNextEl.textContent = `${nextMeta.code} (${evalState.nextSlot.start}–${evalState.nextSlot.end}${roomSuffix})`;
+        } else {
+          upNextEl.textContent = 'Final session of the day — no more classes after this';
+        }
+      } else if (evalState.nextSlot) {
+        const nextMeta = resolveSubjectMeta(evalState.nextSlot);
+        upNextEl.textContent = `${nextMeta.code} starts at ${evalState.nextSlot.start}`;
+      } else {
+        upNextEl.textContent = 'Check Weekly Explorer below to preview upcoming days';
+      }
+    }
+
+    function renderTodayTimeline(evalState) {
+      const container = document.getElementById('today-timeline-container');
+      const dayPill = document.getElementById('active-day-pill');
+      const simPill = document.getElementById('sim-indicator-pill');
+
+      dayPill.textContent = DAY_NAMES[evalState.activeDay] || evalState.activeDay;
+      simPill.classList.toggle('hidden', !state.simulation.enabled);
+
+      if (!evalState.slots || evalState.slots.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 mx-auto flex items-center justify-center">
+              <i data-lucide="coffee" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">No Scheduled Classes on ${DAY_NAMES[evalState.activeDay]}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+              Enjoy your weekend! Use the Simulator toggle above or the Weekly Explorer below to inspect Monday–Friday classes.
+            </p>
+          </div>
+        `;
+        updateAttendanceStats(evalState);
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = evalState.slots.map(slot => {
+        const meta = resolveSubjectMeta(slot);
+        const s = timeToMinutes(slot.start);
+        const e = timeToMinutes(slot.end);
+        const isOngoing = evalState.activeMinutes >= s && evalState.activeMinutes < e;
+        const isCompleted = evalState.activeMinutes >= e;
+        const isNext = evalState.nextSlot && evalState.nextSlot.id === slot.id && !isOngoing;
+        const isBreak = slot.sessionType === 'BREAK';
+        const isLab = slot.sessionType === 'LAB';
+
+        const attendKey = `${evalState.dateKey}_${slot.id}`;
+        const isAttended = Boolean(state.attendedMap[attendKey]);
+
+        // Card border & background hierarchy (Frosted Glass Cards)
+        let cardStyle = 'glass-panel';
+        if (isOngoing && !isBreak) {
+          cardStyle = 'glass-panel !bg-emerald-500/15 dark:!bg-emerald-950/45 !border-emerald-500 ring-2 ring-emerald-500/25';
+        } else if (isNext) {
+          cardStyle = 'glass-panel !border-brand-600/70 dark:!border-amber-400/50';
+        } else if (isBreak) {
+          cardStyle = 'glass-subcard opacity-85';
+        } else if (isCompleted) {
+          cardStyle = 'glass-panel opacity-75';
+        }
+
+        // Category pill
+        let catBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wide bg-brand-600/15 text-brand-700 dark:text-brand-200">Theory</span>`;
+        if (isLab) {
+          catBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wide bg-indigo-500/15 text-indigo-800 dark:text-indigo-300">Lab • ${slot.group === 'ALL' ? 'All' : slot.group}</span>`;
+        } else if (isBreak) {
+          catBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wide bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-400">Break</span>`;
+        } else if (slot.sessionType === 'ACTIVITY') {
+          catBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wide bg-amber-500/15 text-amber-800 dark:text-amber-300">${slot.group === 'ALL' ? 'Activity' : slot.group}</span>`;
+        }
+
+        // Live state pill
+        let statePill = `<span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Upcoming</span>`;
+        if (isOngoing) {
+          statePill = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white shadow-xs">● ONGOING</span>`;
+        } else if (isNext) {
+          statePill = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-brand-700 text-white shadow-xs">UP NEXT</span>`;
+        } else if (isCompleted) {
+          statePill = `<span class="text-[11px] font-bold text-slate-400 line-through">Completed</span>`;
+        }
+
+        const facultyLine = isBreak
+          ? 'Lunch / Recess Interval'
+          : (slot.facultyId ? resolveFacultyDisplay(slot.facultyId) : 'Faculty not specified');
+
+        const roomChip = slot.room
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-500/15 text-amber-800 dark:text-amber-300"><i data-lucide="map-pin" class="w-3 h-3"></i>${slot.room}</span>`
+          : '';
+
+        const attendToggleHtml = isBreak ? '' : `
+          <button type="button" onclick="event.stopPropagation(); toggleSlotAttendance('${attendKey}')"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer ${
+              isAttended
+                ? 'bg-emerald-700 text-white shadow-xs'
+                : 'glass-subcard hover:bg-white dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
+            }"
+            title="Toggle whether you are taking/attending this class">
+            <i data-lucide="${isAttended ? 'check-square' : 'square'}" class="w-3.5 h-3.5"></i>
+            <span>${isAttended ? 'Taking' : 'Take'}</span>
+          </button>
+        `;
+
+        return `
+          <article onclick="openDetailModal('${slot.id}')"
+            class="group rounded-2xl p-4 ${cardStyle} hover:-translate-y-0.5 hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-extrabold text-brand-700 dark:text-slate-200">
+                  ${slot.start} – ${slot.end}
+                </span>
+                ${statePill}
+              </div>
+
+              <div class="mt-2.5 flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="text-base font-black text-brand-700 dark:text-white group-hover:text-brand-500 dark:group-hover:text-amber-300 transition-colors">
+                      ${meta.code}
+                    </h3>
+                    ${catBadge}
+                    ${roomChip}
+                  </div>
+                  <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-1">
+                    ${meta.title}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-brand-600/10 dark:border-slate-700/60 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-600 dark:text-slate-400 truncate">
+                ${facultyLine}
+              </span>
+              ${attendToggleHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateAttendanceStats(evalState);
+      lucide.createIcons();
+    }
+
+    function updateAttendanceStats(evalState) {
+      const classSlots = (evalState.slots || []).filter(s => s.sessionType !== 'BREAK');
+      const total = classSlots.length;
+      const taken = classSlots.filter(s => state.attendedMap[`${evalState.dateKey}_${s.id}`]).length;
+
+      document.getElementById('attendance-summary-text').textContent = `${taken} / ${total}`;
+      const pct = total === 0 ? 0 : Math.round((taken / total) * 100);
+      document.getElementById('attendance-progress-bar').style.width = `${pct}%`;
+    }
+
+    /**
+     * ============================================================================
+     * 5. WEEKLY EXPLORER & DIRECTORY RENDERING
+     * ============================================================================
+     */
+    function renderWeeklyExplorer() {
+      // Update tab active styles
+      document.querySelectorAll('.week-tab').forEach(btn => {
+        const d = btn.getAttribute('data-day');
+        if (d === state.selectedWeekDay) {
+          btn.className = 'week-tab px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer bg-brand-700 text-white shadow-xs';
+        } else {
+          btn.className = 'week-tab px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-white';
+        }
+      });
+
+      const singleView = document.getElementById('week-single-day-view');
+      const matrixView = document.getElementById('week-full-matrix-view');
+      const matrixLabel = document.getElementById('week-matrix-toggle-label');
+
+      if (state.fullWeekMatrix) {
+        singleView.classList.add('hidden');
+        matrixView.classList.remove('hidden');
+        matrixLabel.textContent = 'Single Day View';
+        renderFullWeekMatrix();
+      } else {
+        matrixView.classList.add('hidden');
+        singleView.classList.remove('hidden');
+        matrixLabel.textContent = 'Full Week Grid';
+        renderSingleWeekDayList();
+      }
+      lucide.createIcons();
+    }
+
+    function renderSingleWeekDayList() {
+      const container = document.getElementById('week-single-day-view');
+      const slots = getSlotsForDayAndGroup(state.selectedWeekDay, state.groupId);
+
+      container.innerHTML = slots.map(slot => {
+        const meta = resolveSubjectMeta(slot);
+        const isLab = slot.sessionType === 'LAB';
+        const isBreak = slot.sessionType === 'BREAK';
+
+        let badgeClass = 'bg-brand-600/15 text-brand-700 dark:text-brand-200';
+        let badgeText = 'THEORY';
+        if (isLab) {
+          badgeClass = 'bg-indigo-500/15 text-indigo-800 dark:text-indigo-300';
+          badgeText = slot.group === 'ALL' ? 'PRACTICAL' : `LAB • ${slot.group}`;
+        } else if (isBreak) {
+          badgeClass = 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-400';
+          badgeText = 'BREAK';
+        } else if (slot.sessionType === 'ACTIVITY') {
+          badgeClass = 'bg-amber-500/15 text-amber-800 dark:text-amber-300';
+          badgeText = slot.group === 'ALL' ? 'ACTIVITY' : `GROUP ${slot.group}`;
+        }
+
+        return `
+          <div onclick="openDetailModal('${slot.id}')"
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-2xl glass-subcard hover:bg-white/90 dark:hover:bg-slate-800/85 transition-colors cursor-pointer">
+            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+              <span class="font-mono text-xs font-extrabold text-brand-700 dark:text-amber-300 w-24 shrink-0">
+                ${slot.start}–${slot.end}
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-black text-sm text-brand-700 dark:text-white">${meta.code}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-black ${badgeClass}">${badgeText}</span>
+                  ${slot.room ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-800 dark:text-amber-300">${slot.room}</span>` : ''}
+                </div>
+                <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 truncate">${meta.title}</p>
+              </div>
+            </div>
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-300 sm:text-right shrink-0">
+              ${isBreak ? '—' : resolveFacultyDisplay(slot.facultyId)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFullWeekMatrix() {
+      const colsContainer = document.getElementById('week-matrix-columns');
+      colsContainer.innerHTML = WEEKDAYS.map(dayCode => {
+        const daySlots = getSlotsForDayAndGroup(dayCode, state.groupId);
+        const cardsHtml = daySlots.map(slot => {
+          const meta = resolveSubjectMeta(slot);
+          const isLab = slot.sessionType === 'LAB';
+          const isBreak = slot.sessionType === 'BREAK';
+
+          let borderAccent = 'border-l-4 border-l-brand-600 glass-subcard';
+          if (isLab) borderAccent = 'border-l-4 border-l-indigo-600 glass-subcard !bg-indigo-500/10 dark:!bg-indigo-950/30';
+          else if (isBreak) borderAccent = 'border-l-4 border-l-slate-400 glass-subcard opacity-80';
+          else if (slot.sessionType === 'ACTIVITY') borderAccent = 'border-l-4 border-l-amber-600 glass-subcard !bg-amber-500/10 dark:!bg-amber-950/25';
+
+          return `
+            <div onclick="openDetailModal('${slot.id}')"
+              class="p-2.5 rounded-xl ${borderAccent} hover:shadow-md transition-all cursor-pointer space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-mono font-extrabold text-slate-600 dark:text-slate-400">
+                <span>${slot.start}–${slot.end}</span>
+                ${slot.room ? `<span class="text-amber-700 dark:text-amber-400">${slot.room}</span>` : ''}
+              </div>
+              <div class="text-xs font-black text-brand-700 dark:text-white leading-snug">
+                ${meta.code}
+              </div>
+              <div class="text-[10px] font-semibold text-slate-600 dark:text-slate-400 truncate">
+                ${isBreak ? 'Break' : (slot.facultyId ? FACULTY[slot.facultyId]?.name || slot.facultyId : 'Not specified')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-2">
+            <div class="px-3 py-2 rounded-xl bg-gradient-to-r from-brand-700 to-brand-500 text-white text-xs font-black tracking-wide text-center shadow-xs">
+              ${DAY_NAMES[dayCode]}
+            </div>
+            <div class="space-y-2">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDirectories() {
+      const subjGrid = document.getElementById('subjects-directory-grid');
+      const displaySubjects = ['BDA', 'ISS', 'CCV', 'DL', 'NLPCV', 'MOOC', 'PS', 'SEGC', 'NLF', 'ADV_CODING'];
+
+      subjGrid.innerHTML = displaySubjects.map(key => {
+        const s = SUBJECTS[key];
+        return `
+          <div class="p-3 rounded-2xl glass-subcard flex items-start gap-2.5">
+            <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-black bg-brand-700/10 text-brand-700 dark:bg-brand-400/15 dark:text-brand-200 shrink-0">
+              ${s.displayCode || s.code}
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100 leading-snug">${s.title}</p>
+              ${s.sourceNote ? `<p class="text-[10px] font-semibold text-amber-700 dark:text-amber-400 mt-0.5">Legend unspecified</p>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const facList = document.getElementById('faculty-directory-list');
+      const verifiedFacIds = ['AS', 'PP', 'SG', 'HS', 'KB', 'VM', 'KPR', 'SHS', 'RK'];
+      facList.innerHTML = verifiedFacIds.map(id => {
+        const f = FACULTY[id];
+        return `
+          <div class="px-3 py-2 rounded-xl glass-subcard flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-slate-800 dark:text-slate-100">${f.name}</span>
+            <span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-black bg-brand-700/10 dark:bg-slate-700 text-brand-700 dark:text-amber-300">
+              ${f.id}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ============================================================================
+     * 6. INTERACTIVE USER ACTIONS & EVENT HANDLERS
+     * ============================================================================
+     */
+    function refreshAll() {
+      updateClockAndGreeting();
+      const evalState = evaluateScheduleState();
+      renderHeroTracker(evalState);
+      renderTodayTimeline(evalState);
+      renderWeeklyExplorer();
+      checkAutomatedAlarmsAndEOD(evalState);
+    }
+
+    function setLabGroup(group) {
+      if (group !== '6G1' && group !== '6G2') return;
+      state.groupId = group;
+      savePreferences();
+      updateGroupButtonsUI();
+      refreshAll();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      savePreferences();
+      applyThemeUI();
+    }
+
+    // Inline Student Name Editing
+    function startEditingName() {
+      document.getElementById('name-display-row').classList.add('hidden');
+      const form = document.getElementById('name-edit-form');
+      const input = document.getElementById('student-name-input');
+      input.value = state.studentName;
+      form.classList.remove('hidden');
+      input.focus();
+      input.select();
+    }
+
+    function cancelEditingName() {
+      document.getElementById('name-edit-form').classList.add('hidden');
+      document.getElementById('name-display-row').classList.remove('hidden');
+    }
+
+    function saveStudentName(e) {
+      e.preventDefault();
+      const val = document.getElementById('student-name-input').value.trim();
+      if (val.length > 0) {
+        state.studentName = val.slice(0, 36);
+        savePreferences();
+        document.getElementById('student-name-display').textContent = state.studentName;
+      }
+      cancelEditingName();
+    }
+
+    // Attendance / Taking Class Check-in
+    function toggleSlotAttendance(attendKey) {
+      if (state.attendedMap[attendKey]) {
+        delete state.attendedMap[attendKey];
+      } else {
+        state.attendedMap[attendKey] = true;
+      }
+      savePreferences();
+      refreshAll();
+    }
+
+    // Simulator Controls
+    function toggleSimulatorPanel() {
+      const panel = document.getElementById('simulator-panel');
+      const isCurrentlyHidden = panel.classList.contains('hidden');
+      if (isCurrentlyHidden) {
+        panel.classList.remove('hidden');
+        state.simulation.enabled = true;
+        const now = new Date();
+        const d = getDayCodeFromDate(now);
+        state.simulation.day = WEEKDAYS.includes(d) ? d : 'MON';
+        document.getElementById('sim-day-select').value = state.simulation.day;
+        document.getElementById('sim-time-slider').value = state.simulation.minutesFromMidnight;
+        document.getElementById('sim-time-readout').textContent = minutesToHHMM(state.simulation.minutesFromMidnight);
+        document.getElementById('simulator-toggle-label').textContent = 'Simulating Active';
+      } else {
+        resetToRealClock();
+      }
+      refreshAll();
+    }
+
+    function updateSimulation() {
+      state.simulation.enabled = true;
+      state.simulation.day = document.getElementById('sim-day-select').value;
+      state.simulation.minutesFromMidnight = Number(document.getElementById('sim-time-slider').value);
+      document.getElementById('sim-time-readout').textContent = minutesToHHMM(state.simulation.minutesFromMidnight);
+      refreshAll();
+    }
+
+    function quickSimPreset(dayCode, mins) {
+      state.simulation.enabled = true;
+      state.simulation.day = dayCode;
+      state.simulation.minutesFromMidnight = mins;
+      document.getElementById('sim-day-select').value = dayCode;
+      document.getElementById('sim-time-slider').value = mins;
+      document.getElementById('sim-time-readout').textContent = minutesToHHMM(mins);
+      refreshAll();
+    }
+
+    function resetToRealClock() {
+      state.simulation.enabled = false;
+      document.getElementById('simulator-panel').classList.add('hidden');
+      document.getElementById('simulator-toggle-label').textContent = 'Simulate Day/Time';
+      refreshAll();
+    }
+
+    // Weekly Explorer Controls
+    function selectWeekDay(dayCode) {
+      state.selectedWeekDay = dayCode;
+      state.fullWeekMatrix = false;
+      renderWeeklyExplorer();
+    }
+
+    function toggleWeekMatrixMode() {
+      state.fullWeekMatrix = !state.fullWeekMatrix;
+      renderWeeklyExplorer();
+    }
+
+    // Class Detail Modal
+    function openDetailModal(slotId) {
+      const slot = SCHEDULE_SLOTS.find(s => s.id === slotId);
+      if (!slot) return;
+      state.activeModalSlotId = slotId;
+
+      const meta = resolveSubjectMeta(slot);
+      document.getElementById('modal-code-badge').textContent = meta.code;
+      document.getElementById('modal-subject-title').textContent = meta.title;
+      document.getElementById('modal-day-time').textContent = `${DAY_NAMES[slot.day]} • ${slot.start}–${slot.end}`;
+      document.getElementById('modal-room').textContent = slot.room || (slot.sessionType === 'BREAK' ? 'Campus / Canteen' : 'SEC-6G Classroom');
+      document.getElementById('modal-faculty').textContent = slot.sessionType === 'BREAK'
+        ? 'No faculty (Recess)'
+        : resolveFacultyDisplay(slot.facultyId);
+
+      const typeBadge = document.getElementById('modal-type-badge');
+      typeBadge.textContent = slot.sessionType;
+
+      const groupBadge = document.getElementById('modal-group-badge');
+      groupBadge.textContent = slot.group === 'ALL' ? 'SHARED (ALL SEC-6G)' : `GROUP ${slot.group} ONLY`;
+
+      const noteBox = document.getElementById('modal-note-box');
+      if (meta.sourceNote) {
+        noteBox.classList.remove('hidden');
+        document.getElementById('modal-note-text').textContent = meta.sourceNote;
+      } else {
+        noteBox.classList.add('hidden');
+      }
+
+      const evalState = evaluateScheduleState();
+      const attendKey = `${evalState.dateKey}_${slot.id}`;
+      const isAttended = Boolean(state.attendedMap[attendKey]);
+      const attendBtn = document.getElementById('modal-attend-btn');
+
+      if (slot.sessionType === 'BREAK') {
+        attendBtn.classList.add('hidden');
+      } else {
+        attendBtn.classList.remove('hidden');
+        document.getElementById('modal-attend-label').textContent = isAttended
+          ? 'Marked as Taking / Attended ✓'
+          : 'Mark Class as Taking / Attended';
+      }
+
+      document.getElementById('class-detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function inspectHeroSlot() {
+      if (state.heroInspectSlotId) {
+        openDetailModal(state.heroInspectSlotId);
+      }
+    }
+
+    function toggleModalAttendance() {
+      if (!state.activeModalSlotId) return;
+      const evalState = evaluateScheduleState();
+      const attendKey = `${evalState.dateKey}_${state.activeModalSlotId}`;
+      toggleSlotAttendance(attendKey);
+      openDetailModal(state.activeModalSlotId);
+    }
+
+    function closeDetailModal() {
+      document.getElementById('class-detail-modal').classList.add('hidden');
+      state.activeModalSlotId = null;
+    }
+
+    // Reset Modal Controls
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetPreferences() {
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (e) { /* ignore */ }
+      state.studentName = 'Yuvraj Singh';
+      state.studentPhoto = 'download.jpeg';
+      state.groupId = '6G1';
+      state.theme = 'light';
+      state.alarmEnabled = true;
+      state.attendedMap = {};
+      state.triggeredAlerts = {};
+      document.getElementById('student-name-display').textContent = state.studentName;
+      applyStudentPhotoUI();
+      applyThemeUI();
+      updateAlarmUI();
+      updateGroupButtonsUI();
+      closeResetModal();
+      refreshAll();
+    }
+
+    // Keyboard Escape to close modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        closeResetModal();
+        closePhotoModal();
+        closeEndOfDayModal();
+        dismissAlarmToast();
+      }
+    });
+
+    /**
+     * ============================================================================
+     * 7. INITIALIZATION
+     * ============================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPreferences();
+      applyThemeUI();
+      applyStudentPhotoUI();
+      updateAlarmUI();
+      document.getElementById('student-name-display').textContent = state.studentName;
+      updateGroupButtonsUI();
+
+      // Default Weekly Explorer tab to today's weekday (or Monday on weekends)
+      const todayCode = getDayCodeFromDate(new Date());
+      state.selectedWeekDay = WEEKDAYS.includes(todayCode) ? todayCode : 'MON';
+
+      renderDirectories();
+      refreshAll();
+
+      // Live tick every second for crisp clock & boundary updates
+      setInterval(() => {
+        refreshAll();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
